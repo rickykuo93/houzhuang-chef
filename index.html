@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>後庄大廚 Houzhuang Chef</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, grown-up: an old European country kitchen dressed in British colours
+   IDEA white enamel street-sign plaques with red rims on navy, menus printed on white card
+   PICTURE the owner's own photo of the dining room as the hero; engraved line drawings in brass ink elsewhere
+   COLOUR Union Jack: navy ground, white text and line art, red rules, buttons and prices
+   TYPE Cormorant Garamond (English, italic) + Noto Serif TC throughout
+   LAYOUT photo full width, then wood bands with brass-plaque headings; parchment cards; phone stacks */
+:root{color-scheme:dark;
+--wood:#081636;--wood2:#0e2256;
+--cream:#ffffff;--mute:#c4cde4;
+--brass:#ffffff;--brassd:#c8102e;--red:#c8102e;--navy:#012169;
+--parch:#ffffff;--ink:#012169;--inkm:#44527a;
+--line:#2a3d72}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;color:var(--cream);font:17px/1.8 "Noto Serif TC",Georgia,serif;overflow-x:clip;background:var(--wood)}
+a{color:var(--brass)}
+svg{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.woodbg{background:radial-gradient(ellipse 60% 50% at 15% 0%,#ffffff12,transparent 70%),radial-gradient(ellipse 50% 50% at 90% 100%,#c8102e1f,transparent 70%),repeating-linear-gradient(90deg,#0000 0 7px,#0000000d 7px 8px,#0000 8px 19px,#ffffff05 19px 20px),linear-gradient(var(--wood2),var(--wood))}
+.stonebg{background-color:#0b1a40;background-image:radial-gradient(ellipse 70% 60% at 50% 40%,#ffffff0f,transparent 70%),var(--stone)}
+.tri{height:8px;background:linear-gradient(#fff 0 2px,var(--red) 2px 6px,#fff 6px 8px)}
+h1,h2,h3{font-weight:900;line-height:1.15;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,58px)}
+h2{font-size:clamp(26px,3.2vw,38px)}
+h3{font-size:22px;font-weight:600}
+.en{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500}
+p{margin:0 0 1em;max-width:64ch}
+.mute{color:var(--mute)}
+/* brass plaque */
+.plaque{display:inline-block;position:relative;padding:16px 40px 14px;color:var(--navy);border-radius:6px;
+background:radial-gradient(circle at 14px 14px,#8a95b0 2.5px,#e9edf5 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 14px) 14px,#8a95b0 2.5px,#e9edf5 3.5px,transparent 4.5px),radial-gradient(circle at 14px calc(100% - 14px),#8a95b0 2.5px,#e9edf5 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),#8a95b0 2.5px,#e9edf5 3.5px,transparent 4.5px),linear-gradient(160deg,#ffffff,#eef1f7);
+box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px var(--red),0 10px 22px #0009}
+.plaque h1,.plaque h2{margin:0;font-weight:900;letter-spacing:.04em}
+.plaque .en{display:block;font-size:17px;text-align:center;color:var(--red);line-height:1.2;margin-top:2px}
+.rule{display:flex;align-items:center;gap:14px;color:var(--brass);margin:0 0 18px}
+.rule::before,.rule::after{content:"";height:2px;flex:1;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.rule svg{width:22px;height:22px}
+.center{text-align:center}
+.center p{margin-inline:auto}
+/* header */
+header{position:sticky;top:0;z-index:5;background:#061230f5;backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);max-width:1200px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--brass);margin-right:auto}
+.brand b{font-size:21px;font-weight:900;letter-spacing:.06em}
+.brand span{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--mute);font-size:18px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--cream);padding:10px 14px;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent;font-size:16px}
+nav a:hover{color:var(--brass)}
+nav a[aria-current=page]{color:#fff;border-bottom-color:var(--red);font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #ff6b7a;outline-offset:3px}
+.view{display:none}
+.view.on{display:block}
+/* hero */
+.scene{display:block;width:100%;height:clamp(320px,46vw,620px);background:radial-gradient(ellipse 45% 55% at 50% 45%,#1a3a8a,transparent 75%),radial-gradient(circle at 6% 14%,#ffffff1a,transparent 18%),radial-gradient(circle at 94% 14%,#ffffff1a,transparent 18%),linear-gradient(#0e2256,#081636)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.intro h1{color:var(--cream)}
+.intro h1 .en{display:block;font-size:.5em;color:var(--brass);margin-top:10px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;border-radius:2px;color:#fff;border:2px solid #fff;background:var(--red);box-shadow:0 4px 12px #0008;letter-spacing:.05em}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff;box-shadow:none}
+.hours-mini{border:1px solid var(--line);background:#00000033;padding:22px 26px}
+.hours-mini div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.hours-mini div:last-child{border:0}
+.hours-mini b{color:var(--brass);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* parchment cards */
+.card{background:var(--parch);color:var(--ink);padding:24px;display:flex;flex-direction:column;border-radius:2px;box-shadow:0 14px 30px #0008;outline:1px solid #01216955;outline-offset:-8px;border-top:6px solid var(--red)}
+.card p{color:var(--inkm)}
+.card h3{color:var(--ink)}
+.card .art{color:var(--navy);margin:0 0 10px}
+.card .art svg{display:block;width:100%;height:auto}
+.card .price{margin-top:auto;font-weight:900;color:var(--red);white-space:nowrap;font-size:18px}
+.tag{align-self:flex-start;font-size:13px;color:#fff;background:var(--red);padding:2px 12px;margin-bottom:8px;letter-spacing:.08em}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.more{font-weight:600;text-decoration:none;display:inline-flex;margin-top:18px;min-height:44px;align-items:center;gap:6px;letter-spacing:.04em}
+.more:hover{text-decoration:underline}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(26px,3vw,36px);color:var(--brass);line-height:1.25;margin:0 0 18px}
+.who{display:grid;gap:0;border-top:1px solid var(--line)}
+.who div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.who svg{width:64px;height:64px;color:var(--brass)}
+.who b{font-size:19px;display:block;color:var(--cream)}
+.who span{color:var(--mute)}
+/* gallery */
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.plates.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0;border:1px solid var(--line);background:#00000040;padding:18px 18px 0;position:relative}
+figure::before{content:"";position:absolute;inset:6px;border:1px solid #ffffff26;pointer-events:none}
+figure svg{display:block;width:100%;height:auto;color:var(--brass)}
+figcaption{padding:12px 0 16px;font-weight:600;text-align:center;border-top:1px solid var(--line);margin-top:6px}
+figcaption span{display:block;color:var(--mute);font-size:17px;font-weight:500}
+/* cta */
+.cta .wrap{display:flex;gap:20px 40px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta h2{margin:0 0 6px}
+/* page heads */
+.pagehead{padding-block:clamp(44px,6vw,80px)}
+.pagehead p{margin:18px auto 0;color:var(--mute)}
+/* about */
+.seven{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.seven .card{flex-direction:row;gap:20px;align-items:flex-start}
+.seven .ic{flex:none;width:60px;height:60px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;color:#fff;background:var(--navy)}
+.seven .ic svg{width:30px;height:30px}
+.seven h3{margin-bottom:.3em}
+.seven h3 small{font:italic 500 17px "Cormorant Garamond",serif;color:var(--red);margin-left:8px}
+.seven .wide{grid-column:1/-1}
+/* menu */
+.parch{background:var(--parch);color:var(--ink);max-width:1040px;margin:0 auto;padding:clamp(30px,5vw,68px) clamp(20px,5vw,68px);border-radius:2px;box-shadow:0 30px 60px #000b;outline:2px solid var(--navy);outline-offset:-14px;position:relative;border-top:10px solid var(--red)}
+.parch::after{content:"";position:absolute;inset:20px;border:1px solid #c8102e55;pointer-events:none}
+.parch .head{text-align:center;margin-bottom:26px}
+.parch .big{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(54px,8vw,88px);line-height:.9;color:var(--navy);display:block}
+.parch h1{font-size:clamp(24px,3vw,32px);margin:8px 0 4px;letter-spacing:.12em}
+.parch .rule{color:var(--red)}
+
+.menu-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:34px;position:relative;z-index:1}
+.menu-nav a{text-decoration:none;border:1px solid #01216955;padding:6px 18px;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.menu-nav a:hover{background:#eef1f8}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 60px;position:relative;z-index:1}
+.msec{margin-bottom:34px}
+.msec h2{font-size:26px;display:flex;align-items:center;gap:12px;margin-bottom:4px;color:var(--navy);border-bottom:2px solid var(--red);padding-bottom:8px}
+.msec h2 svg{width:52px;height:40px;flex:none;color:var(--navy)}
+.msec h2 .en{font-size:21px;color:var(--inkm);font-weight:500}
+.row{padding:12px 0;border-bottom:1px solid #e1e6f1}
+.row .top{display:flex;align-items:baseline;gap:8px}
+.row b{font-size:18px;font-weight:600}
+.row .dots{flex:1;border-bottom:1px dotted #01216988;transform:translateY(-5px);min-width:16px}
+.row .p{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--red)}
+.row .d{color:var(--inkm);font-size:15px}
+.row .d .en{font-size:17px;margin-right:8px}
+.seasonbox{grid-column:1/-1;border:1px solid #01216933;border-left:6px solid var(--red);padding:22px;background:#eef1f8}
+.seasons{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.seasons button{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border:1px solid #01216955;background:#fff;color:var(--ink);cursor:pointer}
+.seasons button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.now{font-size:12px;background:var(--red);color:#fff;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.sbody{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:center}
+.sbody svg{width:140px;height:auto;color:var(--navy)}
+.note{font-size:14px;color:var(--mute)}
+.parch .note{color:var(--inkm)}
+/* contact */
+form{display:grid;gap:14px}
+label{font-weight:600;display:grid;gap:6px;color:var(--ink)}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #9aa8c9;background:#f6f8fc;color:var(--ink);min-height:46px;width:100%;border-radius:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#done{display:none;background:#eef1f8;border-left:3px solid var(--red);padding:14px 16px;color:var(--ink)}
+dl.info{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px 24px;margin:0 0 30px}
+dl.info dt{color:var(--brass);font-weight:600}
+dl.info dd{margin:0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+footer{border-top:0}
+.flame{transform-box:fill-box;transform-origin:center bottom}
+@media(max-width:900px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}.plates.six{grid-template-columns:repeat(2,minmax(0,1fr))}.mgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.intro .wrap,.grid2,.story{grid-template-columns:minmax(0,1fr)}.grid3,.seven{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{gap:4px}nav{width:100%}.two{grid-template-columns:minmax(0,1fr)}.plaque{padding:12px 28px 10px}.sbody{grid-template-columns:90px minmax(0,1fr)}.sbody svg{width:90px}.seven .card{flex-direction:column}body{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.flame{animation:flick 2.6s ease-in-out infinite}@keyframes flick{0%,100%{transform:scale(1,1)}30%{transform:scale(.92,1.08)}60%{transform:scale(1.05,.94)}}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#home"><b>後庄大廚</b><span>Houzhuang Chef</span></a>
+  <nav aria-label="主選單">
+    <a href="#home">首頁</a><a href="#about">關於我們</a><a href="#dining">用餐方式</a><a href="#gallery">相簿</a><a href="#menu">菜單</a><a href="#contact">聯絡</a>
+  </nav>
+</div><div class="tri"></div></header>
+
+<main>
+<!-- 首頁 -->
+<section class="view" id="v-home">
+  <svg class="scene" id="scene" viewBox="0 0 1400 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="後庄大廚店內線稿插畫：木樑上掛著白色招牌「後庄大廚」，兩側是懸掛的鍋具、香草盆栽、麵包、油瓶、油燈與蠟燭"></svg><div class="tri"></div>
+  <div class="band intro woodbg"><div class="wrap">
+    <div>
+      <h1>歐怡萱脾氣超級差<span class="en">An English kitchen around the corner</span></h1>
+      <p class="mute">英式簡餐與下午茶。中午快速上桌，下午點一壺茶，慢慢坐。</p>
+      <div class="btns"><a class="btn" href="#menu">看菜單</a><a class="btn ghost" href="#contact">訂位與聯絡</a></div>
+    </div>
+    <div class="hours-mini">
+      <div class="rule" style="margin-bottom:6px"><span class="en" style="font-size:22px">Opening hours</span></div>
+      <div><span>午餐</span><b>11:00–14:00</b></div>
+      <div><span>下午茶</span><b>14:00–17:30</b></div>
+      <div><span>公休</span><b>每週一</b></div>
+    </div>
+  </div></div>
+
+  <div class="band stonebg"><div class="wrap story">
+    <div>
+      <div class="plaque" style="margin-bottom:26px"><h2>品牌故事</h2><span class="en">Our story</span></div>
+      <p class="quote">“Pop in for a proper cuppa.”</p>
+      <p>後庄大廚想做的是一間「隔壁巷口的英國小館」。不走高級路線，用合理的價格，把炸魚薯條、牧羊人派這些英國人從小吃到大的家常菜，穩定地端上桌。</p>
+      <a class="more" href="#about">更多關於我們 →</a>
+    </div>
+    <div class="who" id="who"></div>
+  </div></div>
+
+  <div class="band woodbg"><div class="wrap">
+    <div class="center"><div class="plaque"><h2>今天想怎麼吃</h2><span class="en">Today at the table</span></div><p class="mute" style="margin-top:20px">中午趕時間、下午想放鬆，或是來嚐嚐這一季的限定。</p></div>
+    <div class="grid3" id="homeSets" style="margin-top:34px"></div>
+    <div class="center"><a class="more" href="#menu">完整菜單 →</a></div>
+  </div></div>
+
+  <div class="band stonebg"><div class="wrap">
+    <div class="plaque" style="margin-bottom:28px"><h2>店裡的餐桌</h2><span class="en">From our kitchen</span></div>
+    <div class="plates" id="homePlates"></div>
+    <a class="more" href="#gallery">看相簿 →</a>
+  </div></div>
+
+  <div class="band woodbg cta"><div class="wrap">
+    <div><h2>想訂位或先問問看？</h2><p class="mute" style="margin:0">午餐與下午茶都可以預約，戶外座位數量有限。</p></div>
+    <a class="btn" href="#contact">與我們聯繫</a>
+  </div></div>
+</section>
+
+<!-- 關於我們 -->
+<section class="view" id="v-about">
+  <div class="pagehead band woodbg center"><div class="wrap"><div class="plaque"><h1>關於我們</h1><span class="en">About us</span></div><p>平價至中價位的英式餐廳，以合理價格提供穩定品質。</p></div></div>
+  <div class="band stonebg"><div class="wrap"><div class="seven" id="seven"></div></div></div>
+</section>
+
+<!-- 用餐方式 -->
+<section class="view" id="v-dining">
+  <div class="pagehead band woodbg center"><div class="wrap"><div class="plaque"><h1>用餐方式</h1><span class="en">Eat in · Take away · Outside</span></div><p>內用、外帶、戶外座位，看你今天有多少時間。</p></div></div>
+  <div class="band stonebg"><div class="wrap"><div class="grid3" id="dineCards"></div></div></div>
+  <div class="band woodbg"><div class="wrap grid2">
+    <div><div class="rule" style="justify-content:flex-start"><span class="en" style="font-size:22px">Two menus, one kitchen</span></div><h2>兩種菜單，一樣的內容</h2><p class="mute">店內提供英式復古風格的紙本菜單；桌上和門口都有 QR Code，掃碼就能看到最新菜單，時令品項更換時會即時更新。外帶的客人也能先看好再點。</p><a class="more" href="#menu">現在就看菜單 →</a></div>
+    <div class="card" style="align-items:center;text-align:center;max-width:320px;justify-self:center;width:100%"><svg width="170" height="170" viewBox="0 0 21 21" aria-label="QR Code 示意圖" role="img" id="qr"></svg><p style="margin:12px 0 0">掃碼看菜單（示意圖）</p></div>
+  </div></div>
+</section>
+
+<!-- 相簿 -->
+<section class="view" id="v-gallery">
+  <div class="pagehead band woodbg center"><div class="wrap"><div class="plaque"><h1>相簿</h1><span class="en">From our kitchen</span></div><p>我們的招牌菜與下午茶。</p></div></div>
+  <div class="band stonebg"><div class="wrap">
+    <div class="plates six" id="allPlates"></div>
+  </div></div>
+</section>
+
+<!-- 菜單 -->
+<section class="view" id="v-menu">
+  <div class="band woodbg">
+    <div class="parch">
+      <div class="head"><span class="big">Menu</span><h1>後庄大廚</h1><div class="rule"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M11 2l3 9-3 9-3-9z"/><circle cx="11" cy="11" r="2"/></svg></div><p class="note" style="margin:0 auto">固定菜單全年供應，時令菜單每季更換。價格為新台幣。</p></div>
+      <div class="menu-nav" id="menuNav"></div>
+      <div class="mgrid" id="menuBody"></div>
+      <p class="note center" style="margin:14px auto 0;position:relative;z-index:1">價格為示範用，實際以店內公告為準。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 聯絡 -->
+<section class="view" id="v-contact">
+  <div class="pagehead band woodbg center"><div class="wrap"><div class="plaque"><h1>聯絡我們</h1><span class="en">Get in touch</span></div><p>訂位、外帶預訂或任何問題，都歡迎聯繫。</p></div></div>
+  <div class="band stonebg"><div class="wrap grid2" style="align-items:start">
+    <div>
+      <h2>店家資訊</h2>
+      <dl class="info">
+        <dt>地址</dt><dd>後庄路 88 號 1 樓</dd>
+        <dt>電話</dt><dd>07-555-0123</dd>
+        <dt>Email</dt><dd>hello@houzhuangchef.example</dd>
+      </dl>
+      <div class="hours-mini">
+        <div class="rule" style="margin-bottom:6px"><span class="en" style="font-size:22px">Opening hours</span></div>
+        <div><span>午餐</span><b>11:00–14:00</b></div>
+        <div><span>下午茶</span><b>14:00–17:30</b></div>
+        <div><span>公休</span><b>每週一</b></div>
+      </div>
+      <p class="note" style="margin-top:12px">地址、電話與營業時間為示範資料。</p>
+    </div>
+    <div class="card">
+      <h2 style="color:var(--ink)">線上訂位</h2>
+      <form id="book">
+        <label for="f-name">姓名<input id="f-name" required autocomplete="name"></label>
+        <div class="two">
+          <label for="f-date">日期<input id="f-date" type="date" required></label>
+          <label for="f-time">時段<select id="f-time"><option>午餐 11:00–14:00</option><option>下午茶 14:00–17:30</option></select></label>
+        </div>
+        <div class="two">
+          <label for="f-ppl">人數<select id="f-ppl"><option>1 位</option><option selected>2 位</option><option>3 位</option><option>4 位</option><option>5 位以上</option></select></label>
+          <label for="f-seat">座位<select id="f-seat"><option>店內</option><option>戶外座位</option></select></label>
+        </div>
+        <label for="f-msg">備註<textarea id="f-msg" rows="3" placeholder="例如：有小朋友、需要兒童椅"></textarea></label>
+        <button class="btn" type="submit" style="justify-self:start">送出訂位</button>
+        <div id="done" role="status"></div>
+      </form>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<div class="tri"></div><footer class="band woodbg" style="padding-block:40px"><div class="wrap">
+  <div><b style="font-size:20px;color:var(--brass);letter-spacing:.06em">後庄大廚</b> <span class="en" style="font-size:18px">Houzhuang Chef</span><br>英式簡餐與下午茶</div>
+  <div>07-555-0123 ・ 後庄路 88 號<br><a href="#contact">訂位與聯絡</a></div>
+</div></footer>
+
+<script>
+{
+/* stone wall texture */
+var sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+let st='';for(let r=0;r<6;r++){let x=-(r%2)*40;while(x<240){const w=50+rnd()*50;const y=r*40;st+=`<rect x="${(x+3).toFixed(1)}" y="${y+3}" width="${(w-6).toFixed(1)}" height="34" rx="9" fill="#fff" fill-opacity="${(0.025+rnd()*0.035).toFixed(3)}" stroke="#000" stroke-opacity=".25" stroke-width="2"/>`;x+=w;}}
+const tile=`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">${st}</svg>`;
+document.documentElement.style.setProperty('--stone',`url("data:image/svg+xml,${encodeURIComponent(tile)}")`);
+
+const MENU=[
+ {id:'main',zh:'主餐',en:'Mains',art:'fish',items:[
+  ['炸魚薯條','Fish & Chips','酥炸鱈魚配粗薯條、豌豆泥與塔塔醬',260],
+  ['牧羊人派','Shepherd\'s Pie','燉羊肉與蔬菜，鋪上焗烤薯泥',240],
+  ['英式香腸薯泥','Bangers & Mash','英式香腸、奶油薯泥與洋蔥肉汁',220],
+  ['農夫午餐拼盤','Ploughman\'s Lunch','切達起司、火腿、醃黃瓜、麵包與蘋果',230]]},
+ {id:'set',zh:'套餐',en:'Sets',art:'stand',items:[
+  ['午間套餐','Lunch Set','任選主餐＋今日濃湯＋英式紅茶',100,'+'],
+  ['下午茶套餐','Afternoon Tea Set','司康、三明治與甜點＋一壺茶（單人）',380],
+  ['雙人下午茶','Afternoon Tea for Two','兩人份三層點心架＋兩壺茶',720]]},
+ {id:'drink',zh:'飲品',en:'Drinks',art:'teapot',items:[
+  ['伯爵茶','Earl Grey','英式紅茶，一壺',120],
+  ['早餐茶','English Breakfast Tea','英式紅茶，一壺，可加牛奶',120],
+  ['咖啡','Coffee','美式或拿鐵',100],
+  ['氣泡飲','Sparkling Drinks','每季口味不同',120]]},
+ {id:'sweet',zh:'甜點',en:'Desserts',art:'sponge',items:[
+  ['司康佐果醬與奶油','Scones with Jam & Cream','下午茶經典，兩顆',120],
+  ['維多利亞海綿蛋糕','Victoria Sponge','英式經典蛋糕',140],
+  ['蘋果奶酥','Apple Crumble','溫熱蘋果配酥脆奶酥，附卡士達醬',150]]}
+];
+const SEASON=[
+ {zh:'春',art:'scone',item:['草莓司康','Strawberry Scone','春季限定，配新鮮草莓果醬',140]},
+ {zh:'夏',art:'fizz',item:['檸檬接骨木花氣泡飲','Lemon & Elderflower Fizz','夏季限定，清爽解渴',130]},
+ {zh:'秋',art:'crumble',item:['蘋果奶酥','Apple Crumble','秋季限定，使用當季蘋果',150]},
+ {zh:'冬',art:'toffee',item:['太妃糖布丁','Sticky Toffee Pudding','冬季限定，淋上熱太妃糖醬',160]}
+];
+const mo=new Date().getMonth()+1;
+const nowS=mo>=3&&mo<=5?0:mo>=6&&mo<=8?1:mo>=9&&mo<=11?2:3;
+let pick=nowS;
+
+/* engraved line drawings (single ink, currentColor) */
+const hatch=(x,y,n,gap,dx,dy)=>Array.from({length:n},(_,i)=>`M${x+i*gap} ${y}l${dx} ${dy}`).join('');
+const plateL=`<ellipse cx="120" cy="104" rx="98" ry="58"/><ellipse cx="120" cy="104" rx="82" ry="46" stroke-dasharray="1 4"/><path d="${hatch(40,138,16,10,6,8)}" stroke-width=".9" opacity=".55"/>`;
+const steam=(x,y)=>`<path d="M${x} ${y}q-7-9 0-18q7-9 0-18M${x+10} ${y-4}q-6-8 0-15" stroke-width="1.2" opacity=".7"/>`;
+const IN={
+ fish:plateL+`<path d="M52 104q30-30 78-16l16-12v36l-16-10q-48 16-78 2z"/><circle cx="66" cy="98" r="2.2"/><path d="M78 92q5 6 10 0M92 89q5 6 10 0M106 88q5 6 10 0M84 104q5 6 10 0M98 103q5 6 10 0M112 101q5 6 10 0"/><path d="${hatch(60,112,8,9,4,5)}" stroke-width=".9"/><path d="M146 80l10 40M156 76l6 44M166 78l2 42M176 82l-4 38M150 78h8M160 74h8M164 76h8M174 80h8"/><path d="M98 134a16 16 0 0 1 32 0zM114 134v-16M104 128l10 6 10-6"/>`,
+ teapot:`<ellipse cx="120" cy="152" rx="70" ry="8" stroke-dasharray="2 4"/><path d="M68 146q-14-62 52-66q66 4 52 66z"/><path d="M74 146h92"/><path d="M168 112q26-4 32-40l8-4"/><path d="M70 100q-30 0-26 26q4 16 24 16"/><path d="M90 80q30-18 60 0"/><circle cx="120" cy="66" r="6"/><path d="M74 112q46 16 92 0M72 122q48 16 96 0" /><path d="M100 128q20-20 40 0q-20 14-40 0z"/><path d="${hatch(140,96,8,4,6,40)}" stroke-width=".9" opacity=".6"/>`+steam(206,62),
+ scone:plateL+`<path d="M64 112q0-28 30-28t30 28q-30 10-60 0z"/><path d="M64 112v8q30 10 60 0v-8"/><path d="M70 98q24 10 48 0" stroke-width="2.4"/><path d="M128 108q0-26 28-26t28 26q-28 10-56 0z"/><path d="M128 108v8q28 10 56 0v-8"/><path d="M136 92q8-10 20-6q12-6 20 6q-20 8-40 0z"/><path d="${hatch(70,116,10,5,3,6)}${hatch(132,112,10,5,3,6)}" stroke-width=".8"/><circle cx="120" cy="140" r="8"/><path d="M120 132l3-6"/>`,
+ pie:plateL+`<path d="M64 110v14q56 26 112 0v-14"/><ellipse cx="120" cy="104" rx="56" ry="24"/><path d="M70 106q8-10 16 0t16 0 16 0 16 0 16 0 16 0M78 96q8-10 16 0t16 0 16 0 16 0 16 0M90 88q8-8 16 0t16 0 16 0"/><path d="${hatch(70,122,20,5,2,8)}" stroke-width=".8"/>`,
+ sponge:plateL+`<path d="M68 122l52-50 54 50z"/><path d="M68 122v14h106v-14"/><path d="M68 128h106" stroke-width="2.6"/><path d="M76 116q44-40 90 0" stroke-dasharray="1 5"/><circle cx="156" cy="92" r="6"/><path d="M156 86l3-7"/><path d="${hatch(140,96,8,4,8,20)}" stroke-width=".8"/>`,
+ toffee:plateL+`<path d="M76 122q0-56 44-56t44 56z"/><path d="M80 90q40-26 80 0q-2 8-6 6-2 16-7 2-6 12-9-1-4 16-8 0-4 8-9-2-6 12-8-2-8 8-10-2-4 10-8 2-4 6-6-4z"/><path d="M70 124q50 14 100 0"/><path d="${hatch(134,96,8,4,6,24)}" stroke-width=".8"/><ellipse cx="160" cy="132" rx="12" ry="5"/>`,
+ crumble:plateL+`<path d="M64 102v20q56 26 112 0v-20"/><ellipse cx="120" cy="102" rx="56" ry="24"/>${[[92,96],[108,90],[126,94],[144,98],[100,106],[118,104],[136,108],[152,102],[86,102],[114,114],[130,92],[96,88]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}<path d="${hatch(70,120,20,5,2,8)}" stroke-width=".8"/>`,
+ fizz:`<ellipse cx="120" cy="160" rx="44" ry="6" stroke-dasharray="2 4"/><path d="M90 36h60l-8 120h-44z"/><path d="M94 66h52"/><path d="M104 66l8-40" stroke-width="2.2"/>${[[110,120],[126,100],[118,86],[132,134],[106,96],[124,146]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"/>`).join('')}<circle cx="156" cy="44" r="18"/><path d="M156 26v36M138 44h36M143 31l26 26M169 31l-26 26" stroke-width=".9"/><path d="M80 82q-12-14 4-22q8 12-4 22zM82 70q4 8 2 12"/><path d="${hatch(130,70,6,3,-4,80)}" stroke-width=".8" opacity=".6"/>`,
+ stand:`<ellipse cx="120" cy="164" rx="80" ry="6" stroke-dasharray="2 4"/><path d="M120 22v140"/><circle cx="120" cy="18" r="5"/><path d="M114 22q6-10 12 0"/><ellipse cx="120" cy="58" rx="44" ry="8"/><ellipse cx="120" cy="102" rx="62" ry="10"/><ellipse cx="120" cy="148" rx="80" ry="12"/><circle cx="100" cy="48" r="8"/><path d="M134 50q6-12 14-4q4 8-14 4z"/><path d="M72 96l14-16 14 16zM140 96l14-16 14 16z"/><path d="M76 92h20M144 92h20" stroke-width="2.4"/><path d="M60 142q0-14 16-14t16 14zM148 142q0-14 16-14t16 14z"/><path d="M104 130h32v12h-32zM104 134h32" /><path d="${hatch(70,104,10,8,4,6)}" stroke-width=".8" opacity=".6"/>`,
+ soup:`<ellipse cx="120" cy="158" rx="90" ry="8" stroke-dasharray="2 4"/><ellipse cx="88" cy="110" rx="56" ry="16"/><path d="M32 110q0 44 56 44t56-44"/><path d="M48 108q40 12 80 0"/><path d="${hatch(44,118,18,5,4,22)}" stroke-width=".8" opacity=".6"/>`+steam(84,96)+`<path d="M152 100h44v20a20 20 0 0 1-20 20h-4a20 20 0 0 1-20-20z"/><path d="M196 106a9 9 0 0 1 0 18"/><ellipse cx="174" cy="100" rx="22" ry="4"/><ellipse cx="174" cy="146" rx="34" ry="6"/>`,
+ bread:`<path d="M30 134h180v12H30z"/><path d="${hatch(36,146,22,8,0,0)}"/><path d="M46 132q0-50 74-52q74 2 74 52q-74 14-148 0z"/><path d="M78 100q12-12 26-6M108 92q12-12 26-6M140 98q10-10 22-4"/><path d="${hatch(140,104,10,5,4,24)}" stroke-width=".8" opacity=".7"/>`,
+ pan:`<path d="M120 10v30"/><circle cx="120" cy="44" r="5"/><circle cx="120" cy="104" r="52"/><circle cx="120" cy="104" r="42"/><path d="M168 82l56-30M172 92l54-30"/><circle cx="228" cy="54" r="5"/><path d="M92 76q-14 14-12 34" stroke-width="2.4" opacity=".6"/><path d="${hatch(130,70,10,5,-6,70)}" stroke-width=".7" opacity=".5"/>`,
+ indoor:`<path d="M20 160h200"/><path d="M50 102h140l-10 12H60z"/><path d="M62 114l-6 46M178 114l6 46"/><path d="${hatch(60,104,26,5,0,8)}" stroke-width=".7" opacity=".6"/><path d="M104 102v-10h-8v-4h22v4h-8v10"/><path d="M110 88v-20"/><path class="flame" d="M110 66q-6-8 0-18q6 10 0 18z"/><path d="M152 0v26"/><path d="M134 46q18-28 36 0z"/><path d="M146 46q6 6 12 0"/><path d="M28 30h44v40H28z"/><path d="M34 62l12-14 8 8 8-8 10 14"/>`,
+ takeaway:`<ellipse cx="120" cy="160" rx="80" ry="6" stroke-dasharray="2 4"/><path d="M68 60h82l6 98H62z"/><path d="M68 60l-4 12h90l-4-12"/><path d="M90 60q0-26 20-26t20 26"/><path d="M90 96h40M96 112h28"/><text x="110" y="134" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="16" fill="currentColor" stroke="none">Houzhuang</text><path d="${hatch(124,76,8,4,4,80)}" stroke-width=".7" opacity=".6"/><path d="M166 92h30l-4 66h-22z"/><path d="M162 84h38v10h-38z"/>`,
+ outdoor:`<path d="M10 160h220"/><path d="M120 34v110"/><path d="M44 70q76-62 152 0z"/><path d="M120 34L82 70M120 34L158 70M120 34v36"/><path d="M44 70q9 7 19 0 9 7 19 0 9 7 19 0 9 7 19 0 9 7 19 0 9 7 19 0 9 7 19 0 9 7 19 0"/><ellipse cx="120" cy="118" rx="46" ry="8"/><path d="M120 126v34M100 160h40"/><path d="M52 160v-38h16v20h12M188 160v-38h-16v20h-12"/><path d="M106 116v-8h14v4a5 5 0 0 1-5 5z"/><circle cx="200" cy="24" r="10"/>`,
+ herbs:`<path d="M92 160h56l-6-38h-44z"/><path d="M94 122h52"/><path d="M120 122v-60M106 122q-14-40 0-70M134 122q14-40 0-70"/>${[[120,62],[106,52],[134,52],[112,84],[128,84],[100,96],[140,96],[120,100]].map((p,i)=>`<path d="M${p[0]} ${p[1]}q${i%2?10:-10} -10 ${i%2?2:-2} -18q${i%2?-8:8} 8 ${i%2?-2:2} 18z"/>`).join('')}<path d="${hatch(124,126,8,3,-2,30)}" stroke-width=".7"/>`
+};
+const svg=(k,lbl)=>`<svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${lbl?`role="img" aria-label="${lbl}"`:'aria-hidden="true"'}>${IN[k]}</svg>`;
+
+/* home: who */
+const ico={
+ work:`<circle cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="26" stroke-dasharray="1 3"/><path d="M18 26h28v18H18zM26 26v-5h12v5M18 34h28"/>`,
+ fam:`<circle cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="26" stroke-dasharray="1 3"/><circle cx="25" cy="23" r="5"/><circle cx="39" cy="23" r="5"/><circle cx="32" cy="34" r="3.5"/><path d="M16 46q0-14 9-14t9 14M30 46q0-14 9-14t9 14"/>`,
+ stu:`<circle cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="26" stroke-dasharray="1 3"/><path d="M16 26l16-8 16 8-16 8z"/><path d="M22 30v9q10 7 20 0v-9M48 26v12"/>`
+};
+document.getElementById('who').innerHTML=[['work','上班族','午間套餐快速上桌，也能外帶回公司。'],['fam','家庭','份量適中、口味溫和，老少皆宜。'],['stu','學生','價格親民，下午茶時段可以久坐讀書。']].map(w=>`<div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${ico[w[0]]}</svg><p style="margin:0"><b>${w[1]}</b><span>${w[2]}</span></p></div>`).join('');
+
+/* home sets */
+const S=SEASON[nowS];
+document.getElementById('homeSets').innerHTML=[
+ ['soup','午間套餐','Lunch Set','主餐＋今日濃湯＋英式紅茶。中午時間短也來得及。','主餐價 + NT$100',''],
+ ['stand','下午茶套餐','Afternoon Tea','司康、三明治與甜點，再配一壺伯爵茶或早餐茶。','單人 NT$380',''],
+ [S.art,S.item[0],S.item[1],S.item[2]+'。每季更換，熟客每一季都有新選擇。','NT$'+S.item[3],S.zh+'季限定']
+].map(c=>`<div class="card"><div class="art">${svg(c[0])}</div>${c[5]?`<span class="tag">${c[5]}</span>`:''}<h3>${c[1]} <span class="en" style="font-size:19px;color:var(--red);font-weight:500">${c[2]}</span></h3><p>${c[3]}</p><span class="price">${c[4]}</span></div>`).join('');
+
+/* plates */
+const PICS=[['fish','炸魚薯條','Fish & Chips'],['teapot','英式紅茶','English Tea'],['scone','司康佐果醬與奶油','Scones with Jam & Cream'],['bread','每日麵包','Daily Bread'],['pie','牧羊人派','Shepherd\'s Pie'],['stand','三層下午茶','Afternoon Tea'],['sponge','維多利亞海綿蛋糕','Victoria Sponge'],['crumble','蘋果奶酥','Apple Crumble'],['toffee','太妃糖布丁（冬季限定）','Sticky Toffee Pudding']];
+const fig=p=>`<figure>${svg(p[0],p[1])}<figcaption>${p[1]}<span class="en">${p[2]}</span></figcaption></figure>`;
+document.getElementById('homePlates').innerHTML=PICS.slice(0,4).map(fig).join('');
+document.getElementById('allPlates').innerHTML=PICS.map(fig).join('');
+
+/* about: seven */
+const L=d=>`<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+document.getElementById('seven').innerHTML=[
+ [L('<rect x="6" y="4" width="18" height="22" rx="1"/><path d="M10 10h10M10 15h10M10 20h6"/>'),'菜單型態','English style','固定菜單有炸魚薯條、牧羊人派、英式香腸薯泥、農夫午餐拼盤與英式紅茶。時令菜單依季節更換食材與甜點。套餐分成午間套餐（主餐＋濃湯＋紅茶）和下午茶套餐（司康、三明治與甜點＋一壺茶）。'],
+ [L('<circle cx="15" cy="15" r="11"/><path d="M15 8v7l5 3"/>'),'用餐時間','Lunch & tea','午餐與下午茶。午餐出餐迅速，適合短暫午休；下午茶時段慢慢享用，適合聊天、討論功課或放鬆。'],
+ [L('<circle cx="10" cy="10" r="4"/><circle cx="20" cy="10" r="4"/><path d="M3 25c0-6 3-9 7-9s7 3 7 9M13 25c0-6 3-9 7-9s7 3 7 9"/>'),'顧客型態','Our guests','上班族：午間套餐快速上桌，也可外帶回公司。家庭：份量適中、口味溫和，老少皆宜。學生：價格親民，下午茶時段可久坐讀書。'],
+ [L('<path d="M4 15V5h10l12 12-10 10z"/><circle cx="10" cy="10" r="2"/>'),'市場定位','Fair prices','平價至中價位的英式餐廳。不走高級餐廳路線，以合理價格提供穩定品質，讓人天天都吃得起。'],
+ [L('<path d="M4 12l3-7h16l3 7M4 12h22M5 12v13h20V12M12 25v-7h6v7"/>'),'用餐場地','Eat in & out','內用、外帶與戶外座位。店內以英式復古風格佈置；外帶方便忙碌的客人；天氣好時可在戶外座位喝下午茶。'],
+ [L('<rect x="4" y="4" width="8" height="8"/><rect x="18" y="4" width="8" height="8"/><rect x="4" y="18" width="8" height="8"/><path d="M18 18h3v3h-3zM24 22v4h-6"/>'),'菜單展示方式','Paper & QR','紙本菜單（英式復古風格）與 QR Code 掃碼菜單（隨時更新，方便外帶客人事先查看）。'],
+ [L('<path d="M5 25C5 13 13 5 25 5c0 12-8 20-20 20z"/><path d="M5 25L18 12"/>'),'使用週期','By the season','每季更新。固定菜單保持不變，時令菜單與季節限定甜點依春夏秋冬更換，讓熟客每一季都有新選擇。']
+].map((c,i)=>`<div class="card${i===6?' wide':''}"><div class="ic">${c[0]}</div><div><h3>${c[1]}<small>${c[2]}</small></h3><p style="margin:0">${c[3]}</p></div></div>`).join('');
+
+/* dining */
+document.getElementById('dineCards').innerHTML=[
+ ['indoor','內用','Eat in','木桌、燭台與老畫框，英式復古的店內佈置。中午出餐快，下午可久坐。'],
+ ['takeaway','外帶','Take away','午間套餐和主餐都能外帶，紙袋包裝方便帶回公司。可先掃 QR Code 看菜單再點。'],
+ ['outdoor','戶外座位','Outside','天氣好的時候，門口陽傘下的小桌最適合喝下午茶。']
+].map(c=>`<div class="card"><div class="art">${svg(c[0],c[1])}</div><h3>${c[1]} <span class="en" style="font-size:19px;color:var(--red);font-weight:500">${c[2]}</span></h3><p style="margin:0">${c[3]}</p></div>`).join('');
+
+/* menu */
+const price=i=>i[4]==='+'?'+ NT$'+i[3]:'NT$'+i[3];
+const row=i=>`<div class="row"><div class="top"><b>${i[0]}</b><span class="dots"></span><span class="p">${price(i)}</span></div><div class="d"><span class="en">${i[1]}</span>${i[2]}</div></div>`;
+const drawMenu=()=>{
+ const sec=MENU.map(g=>`<div class="msec" id="m-${g.id}"><h2>${svg(g.art)}${g.zh}<span class="en">${g.en}</span></h2>${g.items.map(row).join('')}</div>`).join('');
+ const sz=SEASON[pick];
+ const seas=`<div class="seasonbox" id="m-season"><h2 style="font-size:26px;margin-bottom:2px;color:var(--navy)">時令菜單 <span class="en" style="font-size:21px;color:var(--inkm)">Seasonal</span></h2><div class="seasons" role="group" aria-label="選擇季節">${SEASON.map((x,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===pick}">${x.zh}季${i===nowS?'<span class="now">本季</span>':''}</button>`).join('')}</div><div class="sbody">${svg(sz.art)}${row(sz.item)}</div></div>`;
+ document.getElementById('menuBody').innerHTML=sec+seas;
+};
+document.getElementById('menuNav').innerHTML=MENU.map(g=>`<a href="#menu" data-go="m-${g.id}">${g.zh}</a>`).join('')+`<a href="#menu" data-go="m-season">時令</a>`;
+document.getElementById('menuNav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})});
+document.getElementById('menuBody').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;pick=+b.dataset.s;drawMenu();document.querySelector('button[data-s="'+pick+'"]').focus()});
+drawMenu();
+
+/* QR-like pattern (decorative) */
+{let q='',r=7;const on=(x,y)=>{const f=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7;for(const[a,b]of[[0,0],[14,0],[0,14]])if(f(a,b)){const dx=x-a,dy=y-b;return dx==0||dx==6||dy==0||dy==6||(dx>1&&dx<5&&dy>1&&dy<5)}if(x<8&&y<8||x>12&&y<8||x<8&&y>12)return false;r=r*16807%2147483647;return r%3==0};
+for(let y=0;y<21;y++)for(let x=0;x<21;x++)if(on(x,y))q+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;
+document.getElementById('qr').innerHTML=`<rect width="21" height="21" fill="#fff"/><g fill="#012169">${q}</g>`;}
+
+/* hero scene: engraved interior */
+{
+const W='#fff';
+const g=(k,x,y,sc,op)=>`<g transform="translate(${x} ${y}) scale(${sc})" opacity="${op||1}">${IN[k]}</g>`;
+let st='';sd=5;for(let r=0;r<5;r++){let x=-(r%2)*50;while(x<1400){const w=70+rnd()*60;st+=`<rect x="${(x+4).toFixed(0)}" y="${440+r*38}" width="${(w-8).toFixed(0)}" height="30" rx="10"/>`;x+=w;}}
+const pans=[[250,30,.5],[360,14,.62],[475,40,.44],[925,36,.48],[1050,16,.62],[1170,34,.5]];
+const lamp=x=>`<g transform="translate(${x} 0)"><path d="M0 40v40"/><path d="M-40 120q40-70 80 0z"/><path d="M-40 120h80"/><path d="M-14 120v12h28v-12"/><ellipse cx="0" cy="146" rx="18" ry="14"/><path d="M-10 160h20l-4 10h-12z"/><path d="${hatch(-32,104,16,4,2,14)}" stroke-width=".8" opacity=".6"/></g>`;
+const candle=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="22" ry="5"/><path d="M-6 0v-8h12v8"/><path d="M-7 -8v-58h14v58"/><path d="M0 -66v-6"/><path class="flame" d="M0 -72q-8-10 0-24q8 14 0 24z" stroke="#ff6b7a"/></g>`;
+const mill=(x,y,h)=>`<g transform="translate(${x} ${y})"><path d="M-10 0h20l-2-${h*.6}q6-6 0-${h*.2}l-6-${h*.2}h-4l-6 ${h*.2}q-6 6 0 ${h*.2}z"/><circle cx="0" cy="-${h+4}" r="4"/><path d="${hatch(2,-h*.55,4,3,0,h*.5)}" stroke-width=".7"/></g>`;
+const bottle=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-14 0h28v-70q0-14-8-20v-18h-12v18q-8 6-8 20z"/><path d="M-8 -112h16v-6h-16z"/><path d="M-14 -40h28"/><path d="${hatch(4,-66,4,3,0,62)}" stroke-width=".7" opacity=".7"/></g>`;
+document.getElementById('scene').innerHTML=`<g fill="none" stroke="${W}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g opacity=".22" stroke-width="1.4">${st}</g>
+<path d="M0 34h1400M0 62h1400" opacity=".5"/><path d="${hatch(10,40,140,10,0,18)}" stroke-width=".6" opacity=".25"/>
+<path d="M180 128h1040" stroke-width="3" opacity=".8"/>
+${pans.map(p=>{const r=70*p[2],L=p[1];return `<g transform="translate(${p[0]} 128)"><path d="M0 0v${L}"/><circle cx="0" cy="${L+6}" r="6"/><path d="M-5 ${L+12}l-3 ${r*.9}h16l-3-${r*.9}"/><circle cx="0" cy="${L+12+r*.9+r}" r="${r}"/><circle cx="0" cy="${L+12+r*.9+r}" r="${r*.8}"/><path d="${hatch(-r*.2,L+12+r*.9+r*.4,8,r*.1,r*.35,r*1.1)}" stroke-width=".7" opacity=".5"/></g>`}).join('')}
+${lamp(80)}${lamp(1320)}
+<path d="M560 62v558M840 62v558" stroke-width="3"/><path d="M590 70q10 200-4 540M620 66q-8 240 6 550M660 70q12 260-2 540M700 66q-10 250 4 550M740 70q8 220-6 540M780 66q-8 240 6 550M810 70q10 200-2 540" stroke-width=".9" opacity=".45"/>
+<path d="M0 420h560M840 420h560" stroke-width="3"/><path d="M0 436h560M840 436h560" opacity=".6"/><path d="${hatch(6,422,92,6,0,12)}${hatch(846,422,92,6,0,12)}" stroke-width=".6" opacity=".35"/>
+${g('herbs',130,250,.95)}${g('herbs',250,262,.85)}${g('herbs',360,250,.95)}
+${mill(70,420,70)}${mill(110,420,56)}${candle(500,420)}
+${g('bread',900,300,1.05)}${bottle(1180,420)}${bottle(1226,420)}${candle(1320,420)}
+<path d="M0 560h520l-20 60M1400 560H880l20 60" stroke-width="2.6"/><path d="${hatch(4,566,80,6,-4,40)}${hatch(890,566,80,6,-4,40)}" stroke-width=".6" opacity=".3"/>
+${candle(80,560)}${candle(1320,560)}
+</g>
+<g transform="translate(700 316)">
+<rect x="-255" y="-90" width="510" height="180" rx="10" fill="#000" opacity=".35" transform="translate(8 12)"/>
+<rect x="-255" y="-90" width="510" height="180" rx="10" fill="#fff"/>
+<rect x="-243" y="-78" width="486" height="156" rx="6" fill="none" stroke="#c8102e" stroke-width="5"/>
+<rect x="-233" y="-68" width="466" height="136" rx="4" fill="none" stroke="#012169" stroke-width="1.2"/>
+${[[-228,-62],[228,-62],[-228,62],[228,62]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#e9edf5" stroke="#8a95b0" stroke-width="2"/>`).join('')}
+<text x="0" y="22" text-anchor="middle" fill="#012169" font-family="Noto Serif TC,serif" font-weight="900" font-size="96" letter-spacing="10">後庄大廚</text>
+<text x="0" y="58" text-anchor="middle" fill="#c8102e" font-family="Cormorant Garamond,serif" font-style="italic" font-size="26">Houzhuang Chef · English kitchen &amp; tea</text>
+<path d="M-30 -90l-40-60M30 -90l40-60" stroke="#fff" stroke-width="2"/>
+</g>`;
+}
+
+/* form */
+document.getElementById('book').addEventListener('submit',e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value;
+ const d=document.getElementById('done');d.style.display='block';
+ d.textContent=`${v('f-name')}，已整理好你的訂位：${v('f-date')}・${v('f-time')}・${v('f-ppl')}・${v('f-seat')}。這是作業示範網站，訂位不會真的送出。`;});
+
+/* routing */
+const VIEWS=['home','about','dining','gallery','menu','contact'];
+const route=()=>{let h=location.hash.slice(1);if(!VIEWS.includes(h))h='home';
+ for(const v of VIEWS)document.getElementById('v-'+v).classList.toggle('on',v===h);
+ for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+ window.scrollTo(0,0);};
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
